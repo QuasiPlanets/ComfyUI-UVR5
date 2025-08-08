@@ -37,7 +37,8 @@ def inference(X_spec, device, model, aggressiveness, data):
             iterations = [n_window]
 
             total_iterations = sum(iterations)
-            for i in tqdm(range(n_window)):
+            # Use simple range instead of tqdm to avoid broken pipe errors in headless environments
+            for i in range(n_window):
                 start = i * roi_size
                 X_mag_window = X_mag_pad[
                     None, :, :, start : start + data["window_size"]
